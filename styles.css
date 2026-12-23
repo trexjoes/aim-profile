@@ -1,0 +1,231 @@
+/* ---------- Colors: three, plus a light tint and a white card ---------- */
+:root {
+  --ink: #222222;    /* near-black text */
+  --paper: #fafaf7;  /* warm off-white background, and text on green */
+  --accent: #2f5d50; /* deep green for bands, headings, links and the button */
+  --tint: #dce9e3;   /* light tint of the green for the nav and skill cards */
+  --card: #ffffff;   /* white card behind the form */
+}
+
+/* ---------- Page: font and background ---------- */
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* ---------- Width: phones use the full screen (wider screens are at the bottom) ---------- */
+main {
+  padding: 2.5rem 1rem;
+}
+
+header,
+nav,
+footer {
+  padding-inline: 1rem;
+}
+
+/* ---------- Headings and links ---------- */
+h1,
+h2 {
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* ---------- Header: deep green band ---------- */
+header {
+  padding-block: 2.5rem;
+  background: var(--accent);
+  color: var(--paper);
+}
+
+header p {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* ---------- Nav: flexbox on the light tint, one link per line on phones ---------- */
+nav {
+  display: flex;
+  flex-direction: column;
+  background: var(--tint);
+}
+
+nav a {
+  padding: 0.75rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Sections ---------- */
+section {
+  margin-bottom: 4rem;
+}
+
+section:last-child {
+  margin-bottom: 0;
+}
+
+section p {
+  margin: 0;
+}
+
+/* ---------- Skills: grid of tinted cards, 1 column on phones ---------- */
+#skills ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#skills li {
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--tint);
+}
+
+/* ---------- Contact form: white card with a soft shadow ---------- */
+form {
+  padding: 2rem 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--card);
+  box-shadow: 0 0.25rem 1.5rem rgb(34 34 34 / 0.12);
+}
+
+form p {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+::placeholder {
+  color: var(--accent);
+  font-style: italic;
+  opacity: 1;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--ink);
+}
+
+/* ---------- Focus states ---------- */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Footer: deep green band ---------- */
+footer {
+  padding-block: 2.5rem;
+  background: var(--accent);
+  color: var(--paper);
+}
+
+footer p {
+  margin: 0 0 0.5rem;
+}
+
+footer a {
+  color: var(--paper);
+}
+
+footer a:focus-visible {
+  outline-color: var(--paper); /* green would not show on the green band */
+}
+
+/* ---------- MEDIA QUERY: tablets and computers, 768px and wider ---------- */
+@media (min-width: 768px) {
+  /* content is centered at 65ch while the colors still run edge to edge */
+  main {
+    max-width: 65ch;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+
+  header,
+  nav,
+  footer {
+    padding-inline: max(1.5rem, calc((100% - 65ch) / 2));
+  }
+
+  header {
+    padding-block: 4rem;
+  }
+
+  /* nav links go back to one evenly spaced row */
+  nav {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  nav a {
+    padding: 1rem 0;
+  }
+
+  /* Skills goes to 2 columns */
+  #skills ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

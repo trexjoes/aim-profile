@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joe Volz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Joe Volz</h1>
+    <p>Retired Navy Chief building software that explains itself.</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>I spent 20 years in the Navy as a Hull Maintenance Technician and led teams of up to 100 Sailors. Now I run T-Rex Joe's in Rapid City, South Dakota. I built QuizzAloud, voice flashcards you study out loud, and CountBuddy, an inventory counting app. I'm studying Applied AI Mastery at Millersville University, and I take contract work.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>Directing AI to build and test software</li>
+        <li>Finding the problem and building the fix</li>
+        <li>Welding and quality control inspection</li>
+        <li>Preventive maintenance programs</li>
+        <li>Leading teams</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form action="#" method="post">
+        <p>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </p>
+        <p>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option value="general">General</option>
+            <option value="project">Project inquiry</option>
+            <option value="other">Other</option>
+          </select>
+        </p>
+        <p>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell me what you need help with" required></textarea>
+        </p>
+        <button type="submit">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Email: <a href="mailto:joe@trexjoes.com">joe@trexjoes.com</a></p>
+    <p>&copy; 2026 Joe Volz</p>
+  </footer>
+</body>
+</html>

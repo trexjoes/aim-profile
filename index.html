@@ -10,11 +10,16 @@
   <header>
     <h1>Joe Volz</h1>
     <p>Retired Navy Chief building software that explains itself.</p>
+    <button type="button" id="theme-toggle">Dark mode</button>
+    <a href="https://trexjoes.com" id="logo" target="_blank" rel="noopener">
+      <img src="trexjoes-logo.svg" width="800" height="846" alt="T-Rex Joe's, trexjoes.com">
+    </a>
   </header>
 
   <nav>
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
 
@@ -26,18 +31,39 @@
 
     <section id="skills">
       <h2>Skills</h2>
-      <ul>
+      <button type="button" id="skills-toggle" aria-controls="skills-list" aria-expanded="true">Hide Skills</button>
+      <ul id="skills-list">
         <li>Directing AI to build and test software</li>
         <li>Finding the problem and building the fix</li>
         <li>Welding and quality control inspection</li>
         <li>Preventive maintenance programs</li>
         <li>Leading teams</li>
+        <li>Training and teaching, 300+ people</li>
+        <li>Rolling out new software citywide</li>
+        <li>Cutting costs, $1M+ saved</li>
       </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <ul id="project-list"></ul>
+      <form id="project-form">
+        <p>
+          <label for="project-name">Project name</label>
+          <input type="text" id="project-name" required>
+        </p>
+        <p>
+          <label for="project-description">Description</label>
+          <input type="text" id="project-description" required>
+        </p>
+        <button type="submit">Add Project</button>
+      </form>
     </section>
 
     <section id="contact">
       <h2>Contact</h2>
-      <form action="#" method="post">
+      <p id="demo-note">This form is a demo and doesn't send yet. Please email me at <a href="mailto:joe@trexjoes.com" target="_blank" rel="noopener">joe@trexjoes.com</a>.</p>
+      <form action="#" method="post" id="contact-form">
         <p>
           <label for="name">Name</label>
           <input type="text" id="name" name="name" required>
@@ -57,15 +83,19 @@
         <p>
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="5" placeholder="Tell me what you need help with" required></textarea>
+          <span id="message-count">Characters: 0</span>
         </p>
         <button type="submit">Send message</button>
+        <p id="contact-result" role="status"></p>
       </form>
     </section>
   </main>
 
   <footer>
-    <p>Email: <a href="mailto:joe@trexjoes.com">joe@trexjoes.com</a></p>
+    <p>Email: <a href="mailto:joe@trexjoes.com" target="_blank" rel="noopener">joe@trexjoes.com</a></p>
     <p>&copy; 2026 Joe Volz</p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
